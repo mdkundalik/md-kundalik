@@ -1,5 +1,5 @@
-const C='md-kundalik-v14';
-const LOCAL=['./','./index.html','./manifest.webmanifest','./firebase-config.js','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const C='md-kundalik-v15';
+const LOCAL=['./','./index.html','./manifest.webmanifest','./firebase-config.js','./icon-192.png','./icon-512.png','./quran-pages.json','./apple-touch-icon.png'];
 const EXT=['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'].map(f=>'https://www.gstatic.com/firebasejs/10.14.1/'+f);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(async c=>{await Promise.allSettled(LOCAL.map(u=>c.add(new Request(u,{cache:'reload'}))));await Promise.allSettled(EXT.map(u=>c.add(u)))}));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
